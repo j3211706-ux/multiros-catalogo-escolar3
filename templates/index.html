@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Multiros &amp; Creativo - Catálogo Móvil</title>
+
+  <!-- Metadatos para vista previa atractiva al compartir por WhatsApp / Redes -->
+  <meta property="og:title" content="Multiros &amp; Creativo - Servicios y Útiles" />
+  <meta property="og:description" content="Láminas, impresiones, investigaciones, transcripciones y útiles escolares." />
+  <meta property="og:type" content="website" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFFDF7;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Nunito', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-28">
+
+  <!-- ENCABEZADO PROMOCIONAL ALEGRE -->
+  <header class="bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-400 text-white rounded-b-[2rem] shadow-lg px-5 pt-6 pb-7 relative overflow-hidden">
+    <div class="w-32 h-32 bg-yellow-300/25 rounded-full -top-10 -right-8 absolute pointer-events-none"></div>
+    <div class="w-20 h-20 bg-white/15 rounded-full bottom-2 left-6 absolute pointer-events-none"></div>
+
+    <div class="flex justify-between items-start gap-2 relative z-10">
+      <div>
+        <span class="inline-block bg-amber-300 text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wide shadow-sm mb-2">
+          ✨ Rápido, bonito y listo para entregar
+        </span>
+        <h1 id="titulo-negocio" class="text-2xl font-black leading-tight tracking-tight">
+          Multiros &amp; Creativo
+        </h1>
+        <p id="subtitulo-negocio" class="text-sky-50 text-sm mt-0.5 font-medium">
+          Láminas, impresiones, investigaciones, transcripciones y útiles
+        </p>
+        <p id="telefonos-negocio" class="text-amber-100 text-[11px] font-bold mt-1">
+          📞 0412-2891280 / 0414-7429559 / 0414-1778188
+        </p>
+      </div>
+
+      <div class="flex flex-col items-end gap-1.5 shrink-0">
+        <div class="bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl px-3 py-1.5 text-right">
+          <span class="block text-[10px] uppercase tracking-wider text-sky-100 font-bold">Tasa Ref.</span>
+          <span id="badge-tasa" class="text-sm font-black text-amber-200">Cargando...</span>
+        </div>
+        <button
+          onclick="compartirCatalogo()"
+          class="bg-amber-300 hover:bg-amber-200 text-slate-900 text-[11px] font-black px-3 py-1 rounded-full shadow-xs active:scale-95 transition"
+        >
+          🔗 Compartir catálogo
+        </button>
+      </div>
+    </div>
+
+    <!-- Banner promocional -->
+    <div id="banner-promo" class="mt-3 bg-white/15 border border-white/25 rounded-2xl px-3.5 py-2 text-xs font-bold text-amber-100 relative z-10">
+      🎉 ¡Promoción escolar! Combos de impresión + láminas y útiles al mejor precio
+    </div>
+
+    <!-- Buscador móvil -->
+    <div class="mt-3.5 relative z-10">
+      <input
+        id="input-busqueda"
+        type="text"
+        placeholder="🔍 Buscar láminas, impresión, cuadernos..."
+        class="w-full bg-white text-slate-800 placeholder-slate-400 rounded-2xl py-3 px-4 text-sm font-semibold shadow-md focus:outline-none focus:ring-4 focus:ring-amber-300"
+      />
+    </div>
+  </header>
+
+  <!-- PESTAÑAS DE CATEGORÍAS -->
+  <nav class="px-4 mt-4">
+    <div id="filtros-categorias" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
+  </nav>
+
+  <!-- CUADRÍCULA VISUAL DE PRODUCTOS Y SERVICIOS -->
+  <main class="px-4 mt-4">
+    <div id="grid-catalogo" class="grid grid-cols-2 gap-3.5 sm:grid-cols-3"></div>
+  </main>
+
+  <!-- BARRA FLOTANTE DEL CARRITO -->
+  <div id="barra-carrito" class="fixed bottom-4 inset-x-4 z-40 hidden">
+    <button
+      onclick="abrirCarrito()"
+      class="w-full bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-900 font-display font-black py-3.5 px-5 rounded-2xl shadow-xl flex items-center justify-between transition transform active:scale-95"
+    >
+      <div class="flex items-center gap-2.5">
+        <span id="carrito-contador" class="bg-slate-900 text-amber-300 text-xs font-black w-7 h-7 rounded-full flex items-center justify-center">
+          0
+        </span>
+        <span class="text-base">Ver mi pedido</span>
+      </div>
+      <div class="text-right leading-tight">
+        <span id="carrito-total-usd" class="block text-base font-black">$0.00</span>
+        <span id="carrito-total-bs" class="block text-[11px] font-bold text-slate-800">Bs. 0,00</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- MODAL DE CONFIGURACIÓN DE SERVICIO / DETALLE -->
+  <div id="modal-config" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-end sm:items-center justify-center">
+    <div class="bg-white w-full max-w-md rounded-t-[2rem] sm:rounded-3xl p-6 shadow-2xl">
+      <div class="flex justify-between items-start gap-3">
+        <div>
+          <span id="modal-categoria" class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-full bg-sky-100 text-sky-700"></span>
+          <h2 id="modal-titulo" class="text-xl font-black text-slate-800 mt-2"></h2>
+          <p id="modal-desc" class="text-xs text-slate-500 mt-1"></p>
+          <p id="modal-stock" class="text-[11px] font-extrabold text-emerald-600 mt-1"></p>
+        </div>
+        <button onclick="cerrarModalConfig()" class="bg-slate-100 text-slate-500 w-9 h-9 rounded-full font-bold text-lg">✕</button>
+      </div>
+
+      <div id="modal-opciones-container" class="mt-4">
+        <label class="block text-xs font-extrabold uppercase text-slate-400 mb-2">Elige una opción:</label>
+        <div id="modal-opciones" class="space-y-2"></div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between bg-amber-50 border border-amber-200 rounded-2xl p-3">
+        <div>
+          <span class="block text-xs font-bold text-amber-900">Cantidad</span>
+          <span id="modal-unidad" class="text-[11px] text-amber-700">páginas / unidades</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="cambiarCantidadModal(-1)" class="w-9 h-9 rounded-xl bg-white shadow font-black text-lg text-slate-700">-</button>
+          <span id="modal-cantidad" class="text-lg font-black w-8 text-center">1</span>
+          <button onclick="cambiarCantidadModal(1)" class="w-9 h-9 rounded-xl bg-amber-400 shadow font-black text-lg text-slate-900">+</button>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <input
+          id="modal-nota"
+          type="text"
+          placeholder="Ej: Tema de la lámina, materia o detalle..."
+          class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500"
+        />
+      </div>
+
+      <button
+        onclick="confirmarAgregarModal()"
+        class="mt-5 w-full bg-sky-500 hover:bg-sky-600 text-white font-display font-black py-3.5 rounded-2xl shadow-lg flex justify-between items-center px-5 active:scale-95 transition"
+      >
+        <span>Agregar al pedido</span>
+        <span id="modal-subtotal" class="bg-white/20 px-3 py-1 rounded-xl text-sm">$0.00</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL DEL CARRITO Y ENVÍO POR WHATSAPP -->
+  <div id="modal-carrito" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-end sm:items-center justify-center">
+    <div class="bg-white w-full max-w-md rounded-t-[2rem] sm:rounded-3xl p-6 shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-100">
+        <h2 class="text-xl font-black text-slate-800">🛒 Resumen de tu Pedido</h2>
+        <button onclick="cerrarCarrito()" class="bg-slate-100 text-slate-500 w-9 h-9 rounded-full font-bold">✕</button>
+      </div>
+
+      <div id="lista-carrito" class="py-4 overflow-y-auto space-y-3 flex-1"></div>
+
+      <div class="border-t border-slate-100 pt-4">
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-sm font-bold text-slate-500">Total en Divisas:</span>
+          <span id="resumen-usd" class="text-xl font-black text-slate-800">$0.00</span>
+        </div>
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-xs font-bold text-slate-400">Equivalente en Bolívares:</span>
+          <span id="resumen-bs" class="text-sm font-extrabold text-emerald-600">Bs. 0,00</span>
+        </div>
+
+        <button
+          onclick="enviarPedidoWhatsApp()"
+          class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-display font-black py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 text-base active:scale-95 transition"
+        >
+          <span>📲 Enviar Pedido por WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let TASA_BS = 936.30;
+    let TELEFONO_WHATSAPP = "584122891280";
+    let NOMBRE_NEGOCIO = "Multiros & Creativo";
+    let CATALOGO = [];
+
+    let categoriaActiva = "Todos";
+    let textoBusqueda = "";
+    let carrito = [];
+    let itemModalActual = null;
+    let opcionSeleccionada = null;
+    let cantidadModal = 1;
+
+    const CATEGORIAS = ["Todos", "Láminas", "Impresión", "Investigación", "Transcripción", "Útiles"];
+
+    async function cargarDatosDesdePython() {
+      try {
+        const respuesta = await fetch("/api/catalogo");
+        const data = await respuesta.json();
+        TASA_BS = data.config.tasa_referencia;
+        TELEFONO_WHATSAPP = data.config.telefono_whatsapp;
+        NOMBRE_NEGOCIO = data.config.nombre_negocio || NOMBRE_NEGOCIO;
+        CATALOGO = data.items;
+
+        document.getElementById("titulo-negocio").textContent = NOMBRE_NEGOCIO;
+        if (data.config.eslogan) {
+          document.getElementById("subtitulo-negocio").textContent = data.config.eslogan;
+        }
+        if (data.config.telefonos_contacto) {
+          document.getElementById("telefonos-negocio").textContent = "📞 " + data.config.telefonos_contacto;
+        }
+        if (data.config.mensaje_promo) {
+          document.getElementById("banner-promo").textContent = "🎉 " + data.config.mensaje_promo;
+        }
+        document.getElementById("badge-tasa").textContent =
+          `Bs. ${TASA_BS.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+        renderCategorias();
+        renderCatalogo();
+      } catch (error) {
+        console.error("Error cargando el catálogo:", error);
+      }
+    }
+
+    function formatearBs(usd) {
+      return "Bs. " + (usd * TASA_BS).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderCategorias() {
+      const contenedor = document.getElementById("filtros-categorias");
+      contenedor.innerHTML = CATEGORIAS.map(cat => {
+        const activa = cat === categoriaActiva;
+        const clases = activa
+          ? "bg-slate-900 text-amber-300 shadow-md scale-105"
+          : "bg-white text-slate-600 border border-slate-200 hover:bg-amber-50";
+        return `
+          <button
+            onclick="seleccionarCategoria('${cat}')"
+            class="px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap transition ${clases}"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function seleccionarCategoria(cat) {
+      categoriaActiva = cat;
+      renderCategorias();
+      renderCatalogo();
+    }
+
+    function renderCatalogo() {
+      const grid = document.getElementById("grid-catalogo");
+      const filtrados = CATALOGO.filter(item => {
+        const coincideCat = categoriaActiva === "Todos" || item.categoria === categoriaActiva;
+        const coincideTexto = item.nombre.toLowerCase().includes(textoBusqueda.toLowerCase()) ||
+                              item.descripcion.toLowerCase().includes(textoBusqueda.toLowerCase());
+        return coincideCat && coincideTexto;
+      });
+
+      grid.innerHTML = filtrados.map(item => {
+        const fallback = item.imagen_respaldo || "";
+        const stockTag = (typeof item.stock === "number")
+          ? `<span class="block text-[10px] font-extrabold text-emerald-600 mt-1">Stock: ${item.stock}</span>`
+          : "";
+
+        return `
+          <article
+            onclick="abrirItem('${item.id}')"
+            class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden flex flex-col justify-between active:scale-95 transition cursor-pointer"
+          >
+            <div>
+              <div class="relative h-28 bg-slate-100">
+                <img
+                  src="${item.imagen}"
+                  alt="${item.nombre}"
+                  onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.style.display='none';}"
+                  data-fb="${fallback}"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-2 left-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-xs ${item.badgeColor}">
+                  ${item.categoria}
+                </span>
+              </div>
+              <div class="p-3">
+                <h3 class="font-display font-extrabold text-sm text-slate-800 leading-snug line-clamp-2">
+                  ${item.nombre}
+                </h3>
+                <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-tight">
+                  ${item.descripcion}
+                </p>
+                ${stockTag}
+              </div>
+            </div>
+
+            <div class="px-3 pb-3 pt-1 flex items-end justify-between">
+              <div>
+                <span class="block text-base font-black text-sky-600 leading-none">
+                  $${item.precio_base_usd.toFixed(2)}
+                </span>
+                <span class="block text-[10px] font-bold text-slate-400 mt-0.5">
+                  ${formatearBs(item.precio_base_usd)} / ${item.unidad}
+                </span>
+              </div>
+              <span class="w-8 h-8 rounded-2xl bg-amber-400 text-slate-900 font-black flex items-center justify-center shadow-xs text-lg">
+                +
+              </span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function abrirItem(id) {
+      const item = CATALOGO.find(i => i.id === id);
+      if (!item) return;
+
+      itemModalActual = item;
+      cantidadModal = 1;
+      opcionSeleccionada = item.opciones.length > 0 ? item.opciones[0] : null;
+
+      document.getElementById("modal-categoria").textContent = item.categoria;
+      document.getElementById("modal-titulo").textContent = item.nombre;
+      document.getElementById("modal-desc").textContent = item.descripcion;
+      document.getElementById("modal-stock").textContent =
+        (typeof item.stock === "number") ? `Disponible en inventario: ${item.stock} ${item.unidad}(s)` : "";
+      document.getElementById("modal-unidad").textContent = `Cantidad (${item.unidad}s)`;
+      document.getElementById("modal-cantidad").textContent = "1";
+      document.getElementById("modal-nota").value = "";
+
+      const opContainer = document.getElementById("modal-opciones-container");
+      const opLista = document.getElementById("modal-opciones");
+
+      if (item.opciones.length > 0) {
+        opContainer.classList.remove("hidden");
+        opLista.innerHTML = item.opciones.map((op, idx) => `
+          <label class="flex items-center justify-between p-3 rounded-2xl border border-slate-200 cursor-pointer has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50">
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="opcion_srv" value="${op.id}" ${idx === 0 ? "checked" : ""} onchange="seleccionarOpcion('${op.id}')" class="accent-sky-500 w-4 h-4" />
+              <span class="text-xs font-bold text-slate-700">${op.etiqueta}</span>
+            </div>
+            <span class="text-xs font-extrabold text-sky-600">
+              ${op.recargo_usd > 0 ? "+$" + op.recargo_usd.toFixed(2) : "Base"}
+            </span>
+          </label>
+        `).join("");
+      } else {
+        opContainer.classList.add("hidden");
+      }
+
+      actualizarSubtotalModal();
+      const modal = document.getElementById("modal-config");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function seleccionarOpcion(opId) {
+      opcionSeleccionada = itemModalActual.opciones.find(o => o.id === opId);
+      actualizarSubtotalModal();
+    }
+
+    function cambiarCantidadModal(delta) {
+      const maxStock = (typeof itemModalActual.stock === "number" && itemModalActual.stock > 0)
+        ? itemModalActual.stock
+        : 9999;
+      cantidadModal = Math.min(maxStock, Math.max(1, cantidadModal + delta));
+      document.getElementById("modal-cantidad").textContent = cantidadModal;
+      actualizarSubtotalModal();
+    }
+
+    function actualizarSubtotalModal() {
+      const recargo = opcionSeleccionada ? opcionSeleccionada.recargo_usd : 0;
+      const unitario = itemModalActual.precio_base_usd + recargo;
+      const subtotal = unitario * cantidadModal;
+      document.getElementById("modal-subtotal").textContent = `$${subtotal.toFixed(2)} (${formatearBs(subtotal)})`;
+    }
+
+    function cerrarModalConfig() {
+      const modal = document.getElementById("modal-config");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function confirmarAgregarModal() {
+      const recargo = opcionSeleccionada ? opcionSeleccionada.recargo_usd : 0;
+      const precioUnitario = itemModalActual.precio_base_usd + recargo;
+      const nota = document.getElementById("modal-nota").value.trim();
+
+      carrito.push({
+        nombre: itemModalActual.nombre,
+        opcion: opcionSeleccionada ? opcionSeleccionada.etiqueta : "",
+        cantidad: cantidadModal,
+        unidad: itemModalActual.unidad,
+        precioUnitarioUsd: precioUnitario,
+        subtotalUsd: precioUnitario * cantidadModal,
+        nota: nota
+      });
+
+      cerrarModalConfig();
+      actualizarBarraCarrito();
+    }
+
+    function actualizarBarraCarrito() {
+      const barra = document.getElementById("barra-carrito");
+      if (carrito.length === 0) {
+        barra.classList.add("hidden");
+        return;
+      }
+
+      const totalUsd = carrito.reduce((acc, item) => acc + item.subtotalUsd, 0);
+      document.getElementById("carrito-contador").textContent = carrito.length;
+      document.getElementById("carrito-total-usd").textContent = `$${totalUsd.toFixed(2)}`;
+      document.getElementById("carrito-total-bs").textContent = formatearBs(totalUsd);
+      barra.classList.remove("hidden");
+    }
+
+    function abrirCarrito() {
+      const lista = document.getElementById("lista-carrito");
+      lista.innerHTML = carrito.map((item, idx) => `
+        <div class="bg-slate-50 rounded-2xl p-3 flex justify-between items-start gap-2 border border-slate-100">
+          <div>
+            <p class="text-sm font-extrabold text-slate-800">${item.nombre}</p>
+            ${item.opcion ? `<span class="inline-block text-[11px] font-bold text-sky-600">${item.opcion}</span>` : ""}
+            <p class="text-xs text-slate-500">${item.cantidad} ${item.unidad}(s) × $${item.precioUnitarioUsd.toFixed(2)}</p>
+            ${item.nota ? `<p class="text-[11px] italic text-amber-700 mt-0.5">📝 "${item.nota}"</p>` : ""}
+          </div>
+          <div class="text-right">
+            <span class="block text-sm font-black text-slate-800">$${item.subtotalUsd.toFixed(2)}</span>
+            <button onclick="eliminarDelCarrito(${idx})" class="text-[11px] font-bold text-rose-500 mt-1">Quitar</button>
+          </div>
+        </div>
+      `).join("");
+
+      const totalUsd = carrito.reduce((acc, item) => acc + item.subtotalUsd, 0);
+      document.getElementById("resumen-usd").textContent = `$${totalUsd.toFixed(2)}`;
+      document.getElementById("resumen-bs").textContent = formatearBs(totalUsd);
+
+      const modal = document.getElementById("modal-carrito");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function eliminarDelCarrito(index) {
+      carrito.splice(index, 1);
+      actualizarBarraCarrito();
+      if (carrito.length === 0) {
+        cerrarCarrito();
+      } else {
+        abrirCarrito();
+      }
+    }
+
+    function cerrarCarrito() {
+      const modal = document.getElementById("modal-carrito");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function enviarPedidoWhatsApp() {
+      if (carrito.length === 0) return;
+
+      let totalUsd = 0;
+      let lineas = [`*¡Hola! Quiero pedir en ${NOMBRE_NEGOCIO}:* 📚✨\n`];
+
+      carrito.forEach((item, i) => {
+        totalUsd += item.subtotalUsd;
+        lineas.push(`${i + 1}. *${item.nombre}* ${item.opcion ? `(${item.opcion})` : ""}`);
+        lineas.push(`   Cant: ${item.cantidad} ${item.unidad}(s) — *$${item.subtotalUsd.toFixed(2)}*`);
+        if (item.nota) lineas.push(`   _Detalle:_ ${item.nota}`);
+      });
+
+      lineas.push(`\n💰 *Total:* $${totalUsd.toFixed(2)} (${formatearBs(totalUsd)})`);
+      lineas.push(`📊 _Tasa aplicada:_ Bs. ${TASA_BS.toFixed(2)}`);
+
+      const texto = encodeURIComponent(lineas.join("\n"));
+      window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${texto}`, "_blank");
+    }
+
+    function compartirCatalogo() {
+      const url = window.location.href;
+      const texto = `Mira el catálogo de ${NOMBRE_NEGOCIO}: láminas, impresiones, investigaciones, transcripciones y útiles escolares ✨`;
+      if (navigator.share) {
+        navigator.share({ title: NOMBRE_NEGOCIO, text: texto, url }).catch(() => {});
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(texto + " " + url)}`, "_blank");
+      }
+    }
+
+    document.getElementById("input-busqueda").addEventListener("input", (e) => {
+      textoBusqueda = e.target.value;
+      renderCatalogo();
+    });
+
+    cargarDatosDesdePython();
+  </script>
+</body>
+</html>
